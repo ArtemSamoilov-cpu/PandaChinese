@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學中文 · Традиционный китайский</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    :root {
+      --md-sys-color-primary: #6750A4;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #EADDFF;
+      --md-sys-color-on-primary-container: #21005D;
+      --md-sys-color-secondary: #625B71;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #E8DEF8;
+      --md-sys-color-on-secondary-container: #1D192B;
+      --md-sys-color-tertiary: #7D5260;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #FFD8E4;
+      --md-sys-color-on-tertiary-container: #31111D;
+      --md-sys-color-error: #B3261E;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #F9DEDC;
+      --md-sys-color-on-error-container: #410E0B;
+      --md-sys-color-background: #FEF7FF;
+      --md-sys-color-on-background: #1D1B20;
+      --md-sys-color-surface: #FEF7FF;
+      --md-sys-color-on-surface: #1D1B20;
+      --md-sys-color-surface-variant: #E7E0EC;
+      --md-sys-color-on-surface-variant: #49454F;
+      --md-sys-color-outline: #79747E;
+      --md-sys-color-outline-variant: #CAC4D0;
+      --md-sys-color-inverse-surface: #322F35;
+      --md-sys-color-inverse-on-surface: #F5EFF7;
+      --md-sys-color-scrim: #000000;
+
+      --md-shape-corner-small: 8px;
+      --md-shape-corner-medium: 12px;
+      --md-shape-corner-large: 16px;
+      --md-shape-corner-extra-large: 28px;
+      --md-shape-corner-full: 9999px;
+
+      --md-elevation-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+      --md-elevation-2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15);
+      --md-elevation-3: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.3);
+
+      --md-motion-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+      --md-motion-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+      --md-motion-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1.0);
+      --md-motion-accelerate: cubic-bezier(0.3, 0.0, 1.0, 1.0);
+    }
+
+    [data-theme="dark"] {
+      --md-sys-color-primary: #D0BCFF;
+      --md-sys-color-on-primary: #381E72;
+      --md-sys-color-primary-container: #4F378B;
+      --md-sys-color-on-primary-container: #EADDFF;
+      --md-sys-color-secondary: #CCC2DC;
+      --md-sys-color-on-secondary: #332D41;
+      --md-sys-color-secondary-container: #4A4458;
+      --md-sys-color-on-secondary-container: #E8DEF8;
+      --md-sys-color-tertiary: #EFB8C8;
+      --md-sys-color-on-tertiary: #492532;
+      --md-sys-color-tertiary-container: #633B48;
+      --md-sys-color-on-tertiary-container: #FFD8E4;
+      --md-sys-color-error: #F2B8B5;
+      --md-sys-color-on-error: #601410;
+      --md-sys-color-error-container: #8C1D18;
+      --md-sys-color-on-error-container: #F9DEDC;
+      --md-sys-color-background: #141218;
+      --md-sys-color-on-background: #E6E0E9;
+      --md-sys-color-surface: #141218;
+      --md-sys-color-on-surface: #E6E0E9;
+      --md-sys-color-surface-variant: #49454F;
+      --md-sys-color-on-surface-variant: #CAC4D0;
+      --md-sys-color-outline: #938F99;
+      --md-sys-color-outline-variant: #49454F;
+      --md-sys-color-inverse-surface: #E6E0E9;
+      --md-sys-color-inverse-on-surface: #322F35;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      min-height: 100vh;
+      display: flex; justify-content: center; padding: 16px;
+      transition: background .4s var(--md-motion-standard), color .4s var(--md-motion-standard);
+    }
+
+    .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
+
+    /* ===== Верхняя панель ===== */
+    .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 4px; gap: 8px; }
+    .top-bar h1 { font-size: 22px; font-weight: 500; letter-spacing: .1px; color: var(--md-sys-color-on-surface); }
+    .top-bar .actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .icon-btn:hover { background: var(--md-sys-color-surface-variant); }
+    .icon-btn:active { transform: scale(.9); }
+    .icon-btn .material-symbols-outlined { font-size: 24px; }
+
+    .user-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      padding: 6px 12px; border-radius: var(--md-shape-corner-full);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: box-shadow .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .user-chip:hover { box-shadow: var(--md-elevation-1); }
+    .user-chip:active { transform: scale(.96); }
+    .user-chip .material-symbols-outlined { font-size: 18px; }
+
+    /* ===== Карточки ===== */
+    .card {
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-shape-corner-large);
+      padding: 20px;
+      box-shadow: var(--md-elevation-1);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: .1px;
+      border: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: var(--md-shape-corner-full);
+      transition: background .25s var(--md-motion-standard), box-shadow .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+      user-select: none;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-filled { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .btn-filled:hover { box-shadow: var(--md-elevation-1); }
+    .btn-tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    .btn-tonal:hover { box-shadow: var(--md-elevation-1); }
+    .btn-outlined { background: transparent; color: var(--md-sys-color-primary); border: 1px solid var(--md-sys-color-outline); }
+    .btn-outlined:hover { background: var(--md-sys-color-primary-container); }
+    .btn-text { background: transparent; color: var(--md-sys-color-primary); padding: 12px 16px; }
+    .btn-text:hover { background: rgba(103, 80, 164, .08); }
+    .btn .material-symbols-outlined { font-size: 18px; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* ===== Поля ввода ===== */
+    .text-field { position: relative; width: 100%; }
+    .text-field input {
+      width: 100%; font-family: inherit; font-size: 16px; padding: 16px 16px 16px 48px;
+      border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-shape-corner-small);
+      background: transparent; color: var(--md-sys-color-on-surface); outline: none;
+      transition: border-color .25s var(--md-motion-standard), box-shadow .25s var(--md-motion-standard);
+    }
+    .text-field input:focus { border-color: var(--md-sys-color-primary); box-shadow: 0 0 0 2px var(--md-sys-color-primary); }
+    .text-field input::placeholder { color: var(--md-sys-color-on-surface-variant); }
+    .text-field .material-symbols-outlined {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--md-sys-color-on-surface-variant); font-size: 22px; pointer-events: none;
+    }
+
+    /* ===== Экран регистрации ===== */
+    .auth-screen { display: flex; flex-direction: column; gap: 16px; }
+    .auth-screen .logo { text-align: center; padding: 24px 0 8px; }
+    .auth-screen .logo .hanzi {
+      font-size: 48px; font-weight: 700; color: var(--md-sys-color-primary); line-height: 1.2;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .auth-screen .logo p { font-size: 14px; color: var(--md-sys-color-on-surface-variant); margin-top: 4px; }
+    .auth-tabs { display: flex; background: var(--md-sys-color-surface-variant); border-radius: var(--md-shape-corner-full); padding: 4px; }
+    .auth-tabs button {
+      flex: 1; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 500;
+      padding: 10px; border-radius: var(--md-shape-corner-full); cursor: pointer;
+      color: var(--md-sys-color-on-surface-variant);
+      transition: background .3s var(--md-motion-emphasized), color .3s var(--md-motion-emphasized);
+    }
+    .auth-tabs button.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: var(--md-elevation-1); }
+    .form-group { display: flex; flex-direction: column; gap: 12px; }
+    .error-msg { color: var(--md-sys-color-error); font-size: 13px; padding: 0 8px; min-height: 18px; }
+
+    /* ===== Дашборд ===== */
+    .dashboard { display: flex; flex-direction: column; gap: 16px; }
+
+    .streak-card {
+      display: flex; align-items: center; gap: 16px; padding: 20px;
+      background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--md-sys-color-tertiary-container));
+      border-radius: var(--md-shape-corner-large);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      position: relative; overflow: hidden;
+      animation: cardIn .5s var(--md-motion-decelerate) both;
+      cursor: pointer;
+      transition: box-shadow .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .streak-card:hover { box-shadow: var(--md-elevation-2); }
+    .streak-card:active { transform: scale(.99); }
+    .streak-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.25), transparent 60%);
+      pointer-events: none;
+    }
+    .streak-card .flame {
+      width: 64px; height: 64px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--md-sys-color-surface);
+      border-radius: 50%;
+      box-shadow: var(--md-elevation-2);
+      position: relative;
+      animation: flamePulse 2s ease-in-out infinite;
+    }
+    @keyframes flamePulse {
+      0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,120,40,.35), var(--md-elevation-2); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(255,120,40,0), var(--md-elevation-2); }
+    }
+    .streak-card .flame svg { width: 40px; height: 40px; overflow: visible; }
+    .streak-card .flame .flame-outer { fill: #FF7A28; animation: flameWobble 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+    .streak-card .flame .flame-inner { fill: #FFC93C; animation: flameWobble 1.2s ease-in-out infinite reverse; transform-origin: 50% 90%; }
+    @keyframes flameWobble {
+      0%,100% { transform: scaleY(1) rotate(0deg); }
+      25% { transform: scaleY(1.08) rotate(-3deg); }
+      75% { transform: scaleY(.94) rotate(3deg); }
+    }
+    .streak-card .flame .ember {
+      fill: #FFE08A; opacity: .9;
+      animation: emberFly 2.4s ease-out infinite;
+      transform-origin: 50% 50%;
+    }
+    @keyframes emberFly {
+      0% { transform: translateY(0) scale(1); opacity: .9; }
+      100% { transform: translateY(-14px) scale(0.2); opacity: 0; }
+    }
+    .streak-card .info { flex: 1; position: relative; }
+    .streak-card .info .num {
+      font-size: 32px; font-weight: 700; line-height: 1;
+      color: var(--md-sys-color-on-primary-container);
+      animation: countPop .45s var(--md-motion-emphasized) both;
+    }
+    @keyframes countPop {
+      0% { transform: scale(.6); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .streak-card .info .label { font-size: 14px; color: var(--md-sys-color-on-primary-container); opacity: .85; margin-top: 4px; }
+    .streak-card .info .hint { font-size: 12px; color: var(--md-sys-color-on-primary-container); opacity: .7; margin-top: 6px; }
+    .streak-card .best {
+      text-align: center; padding: 8px 12px;
+      background: var(--md-sys-color-surface); border-radius: var(--md-shape-corner-medium);
+      box-shadow: var(--md-elevation-1);
+    }
+    .streak-card .best .b-num { font-size: 18px; font-weight: 700; color: var(--md-sys-color-primary); }
+    .streak-card .best .b-label { font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
+
+    @keyframes cardIn {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Награды */
+    .rewards-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px;
+      scrollbar-width: none;
+    }
+    .rewards-strip::-webkit-scrollbar { display: none; }
+    .reward-badge {
+      flex-shrink: 0; width: 72px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer;
+      transition: transform .2s var(--md-motion-emphasized);
+    }
+    .reward-badge:active { transform: scale(.94); }
+    .reward-badge .medal {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      background: var(--md-sys-color-surface-variant);
+      border: 2px solid var(--md-sys-color-outline-variant);
+      filter: grayscale(1) opacity(.5);
+      transition: filter .3s var(--md-motion-emphasized), transform .3s var(--md-motion-emphasized), box-shadow .3s var(--md-motion-emphasized);
+      position: relative;
+    }
+    .reward-badge.unlocked .medal {
+      filter: none;
+      background: linear-gradient(135deg, #FFE08A, #FFB347);
+      border-color: #FFB347;
+      box-shadow: 0 0 0 4px rgba(255,179,71,.18), var(--md-elevation-1);
+    }
+    .reward-badge.unlocked .medal::after {
+      content: ''; position: absolute; inset: -4px;
+      border-radius: 50%; border: 2px solid #FFB347; opacity: .5;
+      animation: medalRing 2s ease-out infinite;
+    }
+    @keyframes medalRing {
+      0% { transform: scale(.9); opacity: .6; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .reward-badge .r-name { font-size: 10px; text-align: center; line-height: 1.2; color: var(--md-sys-color-on-surface-variant); font-weight: 500; }
+    .reward-badge.unlocked .r-name { color: var(--md-sys-color-on-surface); }
+    .reward-badge .r-days { font-size: 9px; color: var(--md-sys-color-on-surface-variant); opacity: .7; }
+
+    /* Категории */
+    .section-title {
+      font-size: 16px; font-weight: 500; color: var(--md-sys-color-on-surface);
+      margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+    }
+    .section-title .material-symbols-outlined { font-size: 20px; color: var(--md-sys-color-primary); }
+    .section-title .count { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--md-sys-color-on-surface-variant); }
+
+    .category-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+    .category-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: var(--md-shape-corner-full);
+      border: 1px solid var(--md-sys-color-outline);
+      background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface-variant);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: background .25s var(--md-motion-standard), color .25s var(--md-motion-standard), border-color .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .chip:hover { background: var(--md-sys-color-surface-variant); }
+    .chip:active { transform: scale(.96); }
+    .chip.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-color: transparent; }
+    .chip .material-symbols-outlined { font-size: 18px; }
+
+    /* Список уровней */
+    .level-list { display: flex; flex-direction: column; gap: 12px; }
+    .level-item {
+      display: flex; align-items: center; gap: 16px; padding: 16px;
+      background: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-shape-corner-large);
+      cursor: pointer;
+      transition: background .25s var(--md-motion-standard), box-shadow .25s var(--md-motion-standard), border-color .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+      animation: cardIn .45s var(--md-motion-decelerate) both;
+    }
+    .level-item:hover { box-shadow: var(--md-elevation-1); background: var(--md-sys-color-surface-variant); }
+    .level-item:active { transform: scale(.98); }
+    .level-item.locked { opacity: .55; cursor: not-allowed; }
+    .level-item.locked:hover { box-shadow: none; background: var(--md-sys-color-surface); }
+    .level-item .icon-box {
+      width: 48px; height: 48px; border-radius: var(--md-shape-corner-medium);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 700; flex-shrink: 0;
+    }
+    .level-item .info { flex: 1; }
+    .level-item .info h3 { font-size: 16px; font-weight: 500; color: var(--md-sys-color-on-surface); margin-bottom: 2px; }
+    .level-item .info p { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+    .level-item .status { flex-shrink: 0; }
+    .level-item .status .material-symbols-outlined { font-size: 24px; color: var(--md-sys-color-primary); }
+    .level-item.locked .status .material-symbols-outlined { color: var(--md-sys-color-outline); }
+
+    /* ===== Экран обучения ===== */
+    .learn-screen { display: flex; flex-direction: column; gap: 16px; }
+    .learn-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px; color: var(--md-sys-color-on-surface-variant);
+    }
+    .learn-nav .back {
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+      color: var(--md-sys-color-primary); font-weight: 500;
+      padding: 6px 10px; border-radius: var(--md-shape-corner-full);
+      transition: background .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .learn-nav .back:hover { background: var(--md-sys-color-primary-container); }
+    .learn-nav .back:active { transform: scale(.95); }
+    .learn-nav .back .material-symbols-outlined { font-size: 18px; }
+
+    .stage-indicator {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--md-shape-corner-full);
+      background: var(--md-sys-color-surface-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 13px; font-weight: 500;
+      width: fit-content; margin: 0 auto;
+      transition: background .3s var(--md-motion-emphasized), color .3s var(--md-motion-emphasized);
+    }
+    .stage-indicator .material-symbols-outlined { font-size: 18px; }
+    .stage-indicator.stage-learn { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+    .stage-indicator.stage-review { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+    .stage-indicator.stage-test { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+
+    .hanzi-card {
+      text-align: center; padding: 36px 20px;
+      background: var(--md-sys-color-primary-container);
+      border-radius: var(--md-shape-corner-extra-large);
+      color: var(--md-sys-color-on-primary-container);
+      position: relative; overflow: hidden;
+      transition: transform .35s var(--md-motion-emphasized), opacity .35s var(--md-motion-emphasized);
+    }
+    .hanzi-card.enter { animation: hanziIn .5s var(--md-motion-emphasized) both; }
+    @keyframes hanziIn {
+      0% { opacity: 0; transform: translateY(20px) scale(.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hanzi-card.flip { animation: cardFlip .6s var(--md-motion-emphasized) both; }
+    @keyframes cardFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(90deg) scale(.9); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .hanzi-card .big-hanzi { font-size: 72px; font-weight: 700; line-height: 1.1; letter-spacing: 4px; }
+    .hanzi-card .pinyin { font-size: 20px; font-weight: 500; margin-top: 12px; opacity: .9; }
+    .hanzi-card .translation { font-size: 16px; margin-top: 6px; opacity: .8; }
+    .hanzi-card .audio-btn {
+      margin-top: 16px; background: rgba(255,255,255,.3); border: none;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--md-sys-color-on-primary-container);
+      transition: background .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+    }
+    .hanzi-card .audio-btn:hover { background: rgba(255,255,255,.5); }
+    .hanzi-card .audio-btn:active { transform: scale(.92); }
+    .hanzi-card .audio-btn.playing { animation: audioPulse .8s ease-in-out infinite; }
+    @keyframes audioPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.6); }
+      50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+    }
+    .hanzi-card .audio-btn .material-symbols-outlined { font-size: 28px; }
+
+    .quiz-section { display: flex; flex-direction: column; gap: 12px; }
+    .quiz-section .question { font-size: 15px; font-weight: 500; color: var(--md-sys-color-on-surface); margin-bottom: 4px; }
+    .option {
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+      border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-shape-corner-medium);
+      cursor: pointer; background: var(--md-sys-color-surface);
+      transition: background .25s var(--md-motion-standard), border-color .25s var(--md-motion-standard), box-shadow .25s var(--md-motion-standard), transform .15s var(--md-motion-standard);
+      font-size: 16px; color: var(--md-sys-color-on-surface);
+      animation: optionIn .4s var(--md-motion-decelerate) both;
+    }
+    .option:nth-child(1) { animation-delay: .04s; }
+    .option:nth-child(2) { animation-delay: .08s; }
+    .option:nth-child(3) { animation-delay: .12s; }
+    .option:nth-child(4) { animation-delay: .16s; }
+    @keyframes optionIn {
+      0% { opacity: 0; transform: translateX(-10px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .option:hover { background: var(--md-sys-color-surface-variant); }
+    .option:active { transform: scale(.98); }
+    .option.selected { border-color: var(--md-sys-color-primary); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); box-shadow: 0 0 0 1px var(--md-sys-color-primary); }
+    .option .radio {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--md-sys-color-outline);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      transition: border-color .25s var(--md-motion-standard);
+    }
+    .option.selected .radio { border-color: var(--md-sys-color-primary); }
+    .option.selected .radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--md-sys-color-primary); animation: dotIn .25s var(--md-motion-emphasized); }
+    @keyframes dotIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    .option.correct { border-color: #2E7D32; background: #E8F5E9; color: #1B5E20; }
+    .option.correct .radio { border-color: #2E7D32; }
+    .option.correct .radio::after { background: #2E7D32; }
+    .option.wrong { border-color: var(--md-sys-color-error); background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+    .option.wrong .radio { border-color: var(--md-sys-color-error); }
+    .option.wrong .radio::after { background: var(--md-sys-color-error); }
+    .option.disabled { pointer-events: none; }
+    [data-theme="dark"] .option.correct { background: #1B5E20; color: #C8E6C9; border-color: #66BB6A; }
+    [data-theme="dark"] .option.correct .radio { border-color: #66BB6A; }
+    [data-theme="dark"] .option.correct .radio::after { background: #66BB6A; }
+
+    .feedback { font-size: 14px; font-weight: 500; min-height: 20px; padding: 0 4px; }
+    .feedback.ok { color: #2E7D32; }
+    [data-theme="dark"] .feedback.ok { color: #81C784; }
+    .feedback.err { color: var(--md-sys-color-error); }
+
+    /* ===== Экран настроек ===== */
+    .settings-screen { display: flex; flex-direction: column; gap: 16px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row .label { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--md-sys-color-on-surface); }
+    .setting-row .label .material-symbols-outlined { font-size: 22px; color: var(--md-sys-color-on-surface-variant); }
+    .setting-row .sub { font-size: 12px; color: var(--md-sys-color-on-surface-variant); margin-top: 2px; }
+
+    .switch { position: relative; width: 52px; height: 32px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch .slider {
+      position: absolute; inset: 0; background: var(--md-sys-color-surface-variant);
+      border: 2px solid var(--md-sys-color-outline); border-radius: var(--md-shape-corner-full);
+      cursor: pointer; transition: background .3s var(--md-motion-emphasized), border-color .3s var(--md-motion-emphasized);
+    }
+    .switch .slider::before {
+      content: ''; position: absolute; width: 16px; height: 16px; left: 6px; top: 50%;
+      transform: translateY(-50%); background: var(--md-sys-color-outline); border-radius: 50%;
+      transition: transform .3s var(--md-motion-emphasized), background .3s var(--md-motion-emphasized), width .3s var(--md-motion-emphasized), height .3s var(--md-motion-emphasized);
+    }
+    .switch input:checked + .slider { background: var(--md-sys-color-primary); border-color: var(--md-sys-color-primary); }
+    .switch input:checked + .slider::before { width: 24px; height: 24px; left: 4px; background: var(--md-sys-color-on-primary); transform: translateY(-50%) translateX(18px); }
+
+    /* ===== Snackbar ===== */
+    .snackbar {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--md-sys-color-inverse-surface); color: var(--md-sys-color-inverse-on-surface);
+      padding: 14px 24px; border-radius: var(--md-shape-corner-small); font-size: 14px;
+      box-shadow: var(--md-elevation-3); transition: transform .4s var(--md-motion-emphasized);
+      z-index: 1000; max-width: 90vw; text-align: center;
+    }
+    .snackbar.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== Модальное окно награды ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2000; padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s var(--md-motion-emphasized);
+    }
+    .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+    .modal {
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-shape-corner-extra-large);
+      padding: 28px 24px;
+      max-width: 360px; width: 100%;
+      text-align: center;
+      box-shadow: var(--md-elevation-3);
+      transform: scale(.85) translateY(20px);
+      transition: transform .4s var(--md-motion-emphasized);
+    }
+    .modal-backdrop.show .modal { transform: scale(1) translateY(0); }
+    .modal .big-medal {
+      width: 96px; height: 96px; margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      background: linear-gradient(135deg, #FFE08A, #FFB347);
+      box-shadow: 0 0 0 8px rgba(255,179,71,.2), var(--md-elevation-2);
+      animation: medalIn .6s var(--md-motion-emphasized) both;
+    }
+    @keyframes medalIn {
+      0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .modal h2 { font-size: 22px; font-weight: 500; color: var(--md-sys-color-on-surface); margin-bottom: 6px; }
+    .modal p { font-size: 14px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 20px; }
+
+    /* ===== Скрытие экранов ===== */
+    .screen { display: none; }
+    .screen.active { display: flex; flex-direction: column; gap: 16px; animation: screenIn .35s var(--md-motion-decelerate) both; }
+    @keyframes screenIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Адаптив ===== */
+    @media (max-width: 400px) {
+      .hanzi-card .big-hanzi { font-size: 56px; }
+      .streak-card .info .num { font-size: 26px; }
+      .streak-card .flame { width: 54px; height: 54px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Верхняя панель -->
+    <div class="top-bar" id="topBar" style="display:none;">
+      <h1>學中文</h1>
+      <div class="actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему">
+          <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Настройки">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="user-chip" id="userChip">
+          <span class="material-symbols-outlined">person</span>
+          <span id="userName">Гость</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН РЕГИСТРАЦИИ -->
+    <div class="screen active" id="authScreen">
+      <div class="auth-screen">
+        <div class="logo">
+          <div class="hanzi">貓熊</div>
+          <p>Традиционный китайский · Изучай с удовольствием</p>
+        </div>
+        <div class="auth-tabs">
+          <button id="tabLogin" class="active">Вход</button>
+          <button id="tabRegister">Регистрация</button>
+        </div>
+        <div class="card">
+          <div class="form-group">
+            <div class="text-field">
+              <span class="material-symbols-outlined">person</span>
+              <input type="text" id="authLogin" placeholder="Логин" autocomplete="username">
+            </div>
+            <div class="text-field">
+              <span class="material-symbols-outlined">lock</span>
+              <input type="password" id="authPassword" placeholder="Пароль" autocomplete="current-password">
+            </div>
+            <div class="error-msg" id="authError"></div>
+            <button class="btn btn-filled btn-block" id="authSubmit">Войти</button>
+          </div>
+        </div>
+
+        <button class="btn btn-tonal btn-block" id="guestBtn">
+          <span class="material-symbols-outlined">bolt</span>
+          Продолжить как гость
+        </button>
+
+        <p style="text-align:center; font-size:13px; color:var(--md-sys-color-on-surface-variant);">
+          Данные хранятся локально в вашем браузере
+        </p>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ДАШБОРДА -->
+    <div class="screen" id="dashboardScreen">
+      <div class="dashboard">
+        <div class="streak-card" id="streakCard">
+          <div class="flame" id="streakFlame">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="flame-outer" d="M24 4C24 4 33 13 33 23C33 29 29 34 24 34C19 34 15 29 15 23C15 18 18 14 18 14C18 14 17 18 20 20C19 14 24 4 24 4Z"/>
+              <path class="flame-inner" d="M24 18C24 18 28 22 28 27C28 30.5 26.2 33 24 33C21.8 33 20 30.5 20 27C20 24.5 21.5 22 21.5 22C21.5 22 21 25 22.5 26C22 22 24 18 24 18Z"/>
+              <circle class="ember" cx="18" cy="12" r="1.6"/>
+              <circle class="ember" cx="30" cy="10" r="1.3" style="animation-delay:.6s"/>
+              <circle class="ember" cx="26" cy="6" r="1.1" style="animation-delay:1.2s"/>
+            </svg>
+          </div>
+          <div class="info">
+            <div class="num" id="streakNum">0</div>
+            <div class="label" id="streakLabel">дней подряд</div>
+            <div class="hint" id="streakHint">Занимайся каждый день!</div>
+          </div>
+          <div class="best">
+            <div class="b-num" id="bestStreakNum">0</div>
+            <div class="b-label">рекорд</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span class="material-symbols-outlined">emoji_events</span>
+            Награды за серию
+            <span class="count" id="rewardsCount">0 / 6</span>
+          </div>
+          <div class="rewards-strip" id="rewardsStrip"></div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span class="material-symbols-outlined">category</span>
+            Категории уроков
+          </div>
+          <div class="category-chips" id="categoryChips"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--md-sys-color-on-surface-variant);">
+            <span>Прогресс обучения</span>
+            <span id="progressText">0 / 0 уроков</span>
+          </div>
+          <div style="height:8px; background:var(--md-sys-color-surface-variant); border-radius:9999px; overflow:hidden; margin-top:8px;">
+            <div class="fill" id="progressFill" style="height:100%; background:var(--md-sys-color-primary); width:0%; transition:width .5s var(--md-motion-emphasized);"></div>
+          </div>
+        </div>
+
+        <div class="level-list" id="levelList"></div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ОБУЧЕНИЯ -->
+    <div class="screen" id="learnScreen">
+      <div class="learn-nav">
+        <span class="back" id="learnBack">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Назад
+        </span>
+        <span id="learnLevelTitle">Уровень 1</span>
+      </div>
+
+      <div class="stage-indicator" id="stageIndicator">
+        <span class="material-symbols-outlined" id="stageIcon">menu_book</span>
+        <span id="stageLabel">Изучение</span>
+      </div>
+
+      <div class="hanzi-card" id="hanziCard">
+        <div class="big-hanzi" id="bigHanzi">貓熊</div>
+        <div class="pinyin" id="pinyin">māo xióng</div>
+        <div class="translation" id="translation">панда</div>
+        <button class="audio-btn" id="audioBtn" title="Прослушать">
+          <span class="material-symbols-outlined">volume_up</span>
+        </button>
+      </div>
+
+      <div class="card quiz-section" id="quizSection">
+        <div class="question" id="questionText">Как переводится это слово?</div>
+        <div id="optionsContainer"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="btn btn-filled btn-block" id="nextBtn" style="display:none;">Далее</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН НАСТРОЕК -->
+    <div class="screen" id="settingsScreen">
+      <div class="learn-nav">
+        <span class="back" id="settingsBack">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Назад
+        </span>
+        <span>Настройки</span>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div class="label">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <div>
+              Тёмная тема
+              <div class="sub">Комфортное чтение вечером</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="darkSwitch">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="label">
+            <span class="material-symbols-outlined">notifications</span>
+            <div>
+              Напоминания о стрике
+              <div class="sub">Уведомление раз в день</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="reminderSwitch" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="label">
+            <span class="material-symbols-outlined">record_voice_over</span>
+            <div>
+              Автопроизношение
+              <div class="sub">Озвучивать слово при показе</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoplaySwitch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-outlined btn-block" id="resetProgressBtn">
+        <span class="material-symbols-outlined">restart_alt</span>
+        Сбросить прогресс
+      </button>
+
+      <button class="btn btn-text btn-block" id="logoutBtn" style="color:var(--md-sys-color-error);">
+        <span class="material-symbols-outlined">logout</span>
+        Выйти из аккаунта
+      </button>
+    </div>
+  </div>
+
+  <!-- Модальное окно награды -->
+  <div class="modal-backdrop" id="rewardModal">
+    <div class="modal">
+      <div class="big-medal" id="modalMedal">🏆</div>
+      <h2 id="modalTitle">Новая награда!</h2>
+      <p id="modalText">Ты получил достижение</p>
+      <button class="btn btn-filled btn-block" id="modalClose">Отлично!</button>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+
+  <script>
+    // ===== DOM-хелпер (объявляем ПЕРВЫМ) =====
+    const $ = id => document.getElementById(id);
+
+    // ===== КАТЕГОРИИ =====
+    const CATEGORIES = [
+      { id: 'all', name: 'Все', icon: 'apps' },
+      { id: 'animals', name: 'Животные', icon: 'pets' },
+      { id: 'nature', name: 'Природа', icon: 'park' },
+      { id: 'people', name: 'Люди', icon: 'group' },
+      { id: 'food', name: 'Еда', icon: 'restaurant' },
+      { id: 'body', name: 'Тело', icon: 'accessibility' },
+      { id: 'home', name: 'Дом', icon: 'home' },
+    ];
+
+    // ===== УРОВНИ =====
+    const LEVELS = [
+      { id: 1, category: 'animals', title: 'Урок 1 · Домашние питомцы', icon: '🐼', color: '#EADDFF', iconColor: '#21005D',
+        words: [ { hanzi: '貓熊', pinyin: 'māo xióng', translation: 'панда' }, { hanzi: '狗', pinyin: 'gǒu', translation: 'собака' }, { hanzi: '貓', pinyin: 'māo', translation: 'кошка' }, { hanzi: '兔子', pinyin: 'tù zi', translation: 'кролик' } ] },
+      { id: 2, category: 'animals', title: 'Урок 2 · Дикие животные', icon: '🦁', color: '#E8DEF8', iconColor: '#1D192B',
+        words: [ { hanzi: '老虎', pinyin: 'lǎo hǔ', translation: 'тигр' }, { hanzi: '獅子', pinyin: 'shī zi', translation: 'лев' }, { hanzi: '大象', pinyin: 'dà xiàng', translation: 'слон' }, { hanzi: '猴子', pinyin: 'hóu zi', translation: 'обезьяна' } ] },
+      { id: 3, category: 'animals', title: 'Урок 3 · Птицы и рыбы', icon: '🐦', color: '#EADDFF', iconColor: '#21005D',
+        words: [ { hanzi: '鳥', pinyin: 'niǎo', translation: 'птица' }, { hanzi: '魚', pinyin: 'yú', translation: 'рыба' }, { hanzi: '馬', pinyin: 'mǎ', translation: 'лошадь' }, { hanzi: '鴨子', pinyin: 'yā zi', translation: 'утка' } ] },
+      { id: 4, category: 'nature', title: 'Урок 4 · Земля и вода', icon: '🌿', color: '#E8DEF8', iconColor: '#1D192B',
+        words: [ { hanzi: '山', pinyin: 'shān', translation: 'гора' }, { hanzi: '水', pinyin: 'shuǐ', translation: 'вода' }, { hanzi: '樹', pinyin: 'shù', translation: 'дерево' }, { hanzi: '花', pinyin: 'huā', translation: 'цветок' } ] },
+      { id: 5, category: 'nature', title: 'Урок 5 · Небо и погода', icon: '☀️', color: '#FFD8E4', iconColor: '#31111D',
+        words: [ { hanzi: '太陽', pinyin: 'tài yáng', translation: 'солнце' }, { hanzi: '月亮', pinyin: 'yuè liàng', translation: 'луна' }, { hanzi: '雨', pinyin: 'yǔ', translation: 'дождь' }, { hanzi: '雪', pinyin: 'xuě', translation: 'снег' } ] },
+      { id: 6, category: 'people', title: 'Урок 6 · Семья', icon: '👨‍👩‍👧', color: '#FFD8E4', iconColor: '#31111D',
+        words: [ { hanzi: '人', pinyin: 'rén', translation: 'человек' }, { hanzi: '媽媽', pinyin: 'mā ma', translation: 'мама' }, { hanzi: '爸爸', pinyin: 'bà ba', translation: 'папа' }, { hanzi: '朋友', pinyin: 'péng yǒu', translation: 'друг' } ] },
+      { id: 7, category: 'people', title: 'Урок 7 · Профессии', icon: '👩‍🏫', color: '#E8DEF8', iconColor: '#1D192B',
+        words: [ { hanzi: '老師', pinyin: 'lǎo shī', translation: 'учитель' }, { hanzi: '醫生', pinyin: 'yī shēng', translation: 'врач' }, { hanzi: '學生', pinyin: 'xué shēng', translation: 'студент' }, { hanzi: '廚師', pinyin: 'chú shī', translation: 'повар' } ] },
+      { id: 8, category: 'food', title: 'Урок 8 · Основная еда', icon: '🍚', color: '#EADDFF', iconColor: '#21005D',
+        words: [ { hanzi: '米飯', pinyin: 'mǐ fàn', translation: 'рис' }, { hanzi: '麵', pinyin: 'miàn', translation: 'лапша' }, { hanzi: '麵包', pinyin: 'miàn bāo', translation: 'хлеб' }, { hanzi: '雞蛋', pinyin: 'jī dàn', translation: 'яйцо' } ] },
+      { id: 9, category: 'food', title: 'Урок 9 · Напитки и фрукты', icon: '🍵', color: '#E8DEF8', iconColor: '#1D192B',
+        words: [ { hanzi: '茶', pinyin: 'chá', translation: 'чай' }, { hanzi: '咖啡', pinyin: 'kā fēi', translation: 'кофе' }, { hanzi: '蘋果', pinyin: 'píng guǒ', translation: 'яблоко' }, { hanzi: '香蕉', pinyin: 'xiāng jiāo', translation: 'банан' } ] },
+      { id: 10, category: 'body', title: 'Урок 10 · Части тела', icon: '👁️', color: '#FFD8E4', iconColor: '#31111D',
+        words: [ { hanzi: '眼睛', pinyin: 'yǎn jīng', translation: 'глаз' }, { hanzi: '手', pinyin: 'shǒu', translation: 'рука' }, { hanzi: '腳', pinyin: 'jiǎo', translation: 'нога' }, { hanzi: '耳朵', pinyin: 'ěr duo', translation: 'ухо' } ] },
+      { id: 11, category: 'home', title: 'Урок 11 · Дом', icon: '🏠', color: '#EADDFF', iconColor: '#21005D',
+        words: [ { hanzi: '家', pinyin: 'jiā', translation: 'дом' }, { hanzi: '門', pinyin: 'mén', translation: 'дверь' }, { hanzi: '窗戶', pinyin: 'chuāng hù', translation: 'окно' }, { hanzi: '床', pinyin: 'chuáng', translation: 'кровать' } ] },
+      { id: 12, category: 'home', title: 'Урок 12 · Предметы', icon: '📚', color: '#E8DEF8', iconColor: '#1D192B',
+        words: [ { hanzi: '書', pinyin: 'shū', translation: 'книга' }, { hanzi: '桌子', pinyin: 'zhuō zi', translation: 'стол' }, { hanzi: '椅子', pinyin: 'yǐ zi', translation: 'стул' }, { hanzi: '手機', pinyin: 'shǒu jī', translation: 'телефон' } ] },
+    ];
+
+    // ===== НАГРАДЫ =====
+    const REWARDS = [
+      { days: 1,  icon: '🌱', name: 'Первый шаг',   desc: '1 день подряд' },
+      { days: 3,  icon: '🔥', name: 'Разогрев',     desc: '3 дня подряд' },
+      { days: 7,  icon: '⭐', name: 'Неделя силы',  desc: '7 дней подряд' },
+      { days: 14, icon: '💎', name: 'Две недели',   desc: '14 дней подряд' },
+      { days: 30, icon: '👑', name: 'Месяц знаний', desc: '30 дней подряд' },
+      { days: 100, icon: '🏆', name: 'Легенда',     desc: '100 дней подряд' },
+    ];
+
+    // ===== ХРАНИЛИЩЕ =====
+    const STORAGE_USERS = 'zh_users';
+    const STORAGE_CURRENT = 'zh_current_user';
+    const STORAGE_THEME = 'zh_theme';
+    const STORAGE_SETTINGS = 'zh_settings';
+    const GUEST_LOGIN = 'Гость';
+
+    function getUsers() { try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || {}; } catch { return {}; } }
+    function saveUsers(users) { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
+    function getCurrentUser() { return localStorage.getItem(STORAGE_CURRENT); }
+    function setCurrentUser(login) { if (login) localStorage.setItem(STORAGE_CURRENT, login); else localStorage.removeItem(STORAGE_CURRENT); }
+    function getUserData(login) { const users = getUsers(); return users[login] || null; }
+    function saveUserData(login, data) { const users = getUsers(); users[login] = data; saveUsers(users); }
+    function getSettings() { try { return JSON.parse(localStorage.getItem(STORAGE_SETTINGS)) || {}; } catch { return {}; } }
+    function saveSettings(s) { localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(s)); }
+
+    function createUser(login, password, isGuest = false) {
+      const users = getUsers();
+      users[login] = {
+        password: password || null,
+        isGuest,
+        progress: {},
+        streak: { current: 0, best: 0, lastDate: null, dates: [] },
+        rewards: [],
+        createdAt: Date.now()
+      };
+      saveUsers(users);
+      return users[login];
+    }
+
+    // ===== СОСТОЯНИЕ =====
+    let currentUser = null;
+    let authMode = 'login';
+    let activeCategory = 'all';
+    let currentLevel = null;
+    let stage = 'learn';
+    let wordIndex = 0;
+    let quizAnswered = false;
+    let testCorrect = 0;
+    let testTotal = 0;
+
+    // ===== ТЕМА =====
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      const sw = document.getElementById('darkSwitch');
+      if (sw) sw.checked = theme === 'dark';
+      localStorage.setItem(STORAGE_THEME, theme);
+    }
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_THEME);
+      if (saved) applyTheme(saved);
+      else applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+
+    // ===== СТРИК =====
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function getYesterdayStr() {
+      const d = new Date(); d.setDate(d.getDate() - 1);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function updateStreakOnComplete() {
+      const data = getUserData(currentUser); if (!data) return;
+      if (!data.streak) data.streak = { current: 0, best: 0, lastDate: null, dates: [] };
+      const today = getTodayStr(), yesterday = getYesterdayStr();
+      if (data.streak.lastDate === today) return;
+      if (data.streak.lastDate === yesterday) data.streak.current += 1;
+      else data.streak.current = 1;
+      data.streak.lastDate = today;
+      data.streak.best = Math.max(data.streak.best, data.streak.current);
+      if (!data.streak.dates.includes(today)) data.streak.dates.push(today);
+      if (data.streak.dates.length > 90) data.streak.dates = data.streak.dates.slice(-90);
+      saveUserData(currentUser, data);
+      checkNewRewards(data);
+    }
+
+    function checkNewRewards(data) {
+      const streak = data.streak?.current || 0;
+      const owned = new Set(data.rewards || []);
+      const newOnes = REWARDS.filter(r => streak >= r.days && !owned.has(r.days));
+      if (newOnes.length === 0) return;
+      newOnes.forEach(r => owned.add(r.days));
+      data.rewards = Array.from(owned);
+      saveUserData(currentUser, data);
+      const last = newOnes[newOnes.length - 1];
+      showRewardModal(last, newOnes.length > 1);
+    }
+
+    function showRewardModal(reward, multiple) {
+      $('modalMedal').textContent = reward.icon;
+      $('modalTitle').textContent = 'Новая награда!';
+      $('modalText').textContent = multiple
+        ? `${reward.name} — ${reward.desc}. Открыто ещё ${multiple - 1} наград!`
+        : `${reward.name} — ${reward.desc}`;
+      $('rewardModal').classList.add('show');
+    }
+
+    function checkStreakOnLoad() {
+      const data = getUserData(currentUser); if (!data || !data.streak) return;
+      const today = getTodayStr(), yesterday = getYesterdayStr(), last = data.streak.lastDate;
+      if (last && last !== today && last !== yesterday) { data.streak.current = 0; saveUserData(currentUser, data); }
+    }
+
+    function renderStreak() {
+      const data = getUserData(currentUser);
+      const s = data?.streak || { current: 0, best: 0, lastDate: null };
+      const today = getTodayStr(), yesterday = getYesterdayStr();
+      const trainedToday = s.lastDate === today;
+      $('streakNum').textContent = s.current;
+      $('bestStreakNum').textContent = s.best;
+      $('streakNum').style.animation = 'none';
+      void $('streakNum').offsetWidth;
+      $('streakNum').style.animation = 'countPop .45s var(--md-motion-emphasized) both';
+      if (s.current === 0) {
+        $('streakLabel').textContent = 'серия не начата';
+        $('streakHint').textContent = 'Пройди урок, чтобы начать серию';
+        $('streakFlame').style.filter = 'grayscale(1) opacity(.6)';
+      } else if (trainedToday) {
+        $('streakLabel').textContent = s.current === 1 ? 'день подряд' : (s.current < 5 ? 'дня подряд' : 'дней подряд');
+        $('streakHint').textContent = 'Отлично! Сегодня уже занимался ✓';
+        $('streakFlame').style.filter = 'none';
+      } else if (s.lastDate === yesterday) {
+        $('streakLabel').textContent = s.current === 1 ? 'день подряд' : (s.current < 5 ? 'дня подряд' : 'дней подряд');
+        $('streakHint').textContent = 'Пройди урок сегодня, чтобы сохранить серию!';
+        $('streakFlame').style.filter = 'none';
+      } else {
+        $('streakLabel').textContent = 'серия прервана';
+        $('streakHint').textContent = 'Начни новую серию сегодня!';
+        $('streakFlame').style.filter = 'grayscale(1) opacity(.6)';
+      }
+    }
+
+    function renderRewards() {
+      const data = getUserData(currentUser);
+      const owned = new Set(data?.rewards || []);
+      const strip = $('rewardsStrip'); strip.innerHTML = '';
+      REWARDS.forEach(r => {
+        const unlocked = owned.has(r.days);
+        const badge = document.createElement('div');
+        badge.className = 'reward-badge' + (unlocked ? ' unlocked' : '');
+        badge.innerHTML = `
+          <div class="medal">${r.icon}</div>
+          <div class="r-name">${r.name}</div>
+          <div class="r-days">${r.days} дн.</div>
+        `;
+        badge.addEventListener('click', () => {
+          if (unlocked) {
+            $('modalMedal').textContent = r.icon;
+            $('modalTitle').textContent = r.name;
+            $('modalText').textContent = r.desc + ' — награда получена!';
+            $('rewardModal').classList.add('show');
+          } else {
+            showSnackbar(`Пройди ${r.days} дней подряд, чтобы открыть «${r.name}»`);
+          }
+        });
+        strip.appendChild(badge);
+      });
+      $('rewardsCount').textContent = `${owned.size} / ${REWARDS.length}`;
+    }
+
+    // ===== ЭКРАНЫ =====
+    const screens = {
+      auth: $('authScreen'),
+      dashboard: $('dashboardScreen'),
+      learn: $('learnScreen'),
+      settings: $('settingsScreen')
+    };
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      $('topBar').style.display = name === 'auth' ? 'none' : 'flex';
+    }
+    function showSnackbar(msg) {
+      const sb = $('snackbar');
+      sb.textContent = msg;
+      sb.classList.add('show');
+      clearTimeout(sb._timer);
+      sb._timer = setTimeout(() => sb.classList.remove('show'), 2600);
+    }
+
+    // ===== АВТОРИЗАЦИЯ =====
+    function handleAuth() {
+      const login = $('authLogin').value.trim();
+      const pass = $('authPassword').value;
+      const err = $('authError');
+      err.textContent = '';
+      if (!login || login.length < 2) { err.textContent = 'Логин должен быть не короче 2 символов'; return; }
+      if (!pass || pass.length < 4) { err.textContent = 'Пароль должен быть не короче 4 символов'; return; }
+      const users = getUsers();
+      if (authMode === 'register') {
+        if (users[login]) { err.textContent = 'Пользователь с таким логином уже существует'; return; }
+        createUser(login, pass, false);
+        setCurrentUser(login); currentUser = login; enterApp();
+        showSnackbar('Регистрация успешна! Добро пожаловать, ' + login);
+      } else {
+        if (!users[login]) { err.textContent = 'Пользователь не найден'; return; }
+        if (users[login].password !== pass) { err.textContent = 'Неверный пароль'; return; }
+        setCurrentUser(login); currentUser = login; enterApp();
+        showSnackbar('С возвращением, ' + login + '!');
+      }
+    }
+
+    function enterApp() {
+      $('userName').textContent = currentUser;
+      checkStreakOnLoad();
+      showScreen('dashboard');
+      renderCategories(); renderLevels(); renderStreak(); renderRewards();
+    }
+
+    // ===== КАТЕГОРИИ =====
+    function renderCategories() {
+      const container = $('categoryChips'); container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const chip = document.createElement('div');
+        chip.className = 'chip' + (cat.id === activeCategory ? ' active' : '');
+        chip.innerHTML = `<span class="material-symbols-outlined">${cat.icon}</span>${cat.name}`;
+        chip.addEventListener('click', () => { activeCategory = cat.id; renderCategories(); renderLevels(); });
+        container.appendChild(chip);
+      });
+    }
+
+    // ===== УРОВНИ =====
+    function renderLevels() {
+      const data = getUserData(currentUser);
+      const progress = data?.progress || {};
+      const visibleLevels = activeCategory === 'all' ? LEVELS : LEVELS.filter(l => l.category === activeCategory);
+      const globalIndex = id => LEVELS.findIndex(l => l.id === id);
+      function isUnlocked(levelId) {
+        const idx = globalIndex(levelId);
+        if (idx === 0) return true;
+        return !!progress[LEVELS[idx - 1].id]?.completed;
+      }
+      const list = $('levelList'); list.innerHTML = '';
+      if (visibleLevels.length === 0) {
+        list.innerHTML = '<div class="card" style="text-align:center; color:var(--md-sys-color-on-surface-variant);">В этой категории пока нет уроков</div>';
+      }
+      visibleLevels.forEach((lvl, i) => {
+        const unlocked = isUnlocked(lvl.id);
+        const completed = !!progress[lvl.id]?.completed;
+        const item = document.createElement('div');
+        item.className = 'level-item' + (unlocked ? '' : ' locked') + (completed ? ' done' : '');
+        item.style.animationDelay = (i * 0.04) + 's';
+        item.innerHTML = `
+          <div class="icon-box" style="background:${lvl.color}; color:${lvl.iconColor};">${lvl.icon}</div>
+          <div class="info">
+            <h3>${lvl.title}</h3>
+            <p>${lvl.words.length} слова · ${completed ? 'Пройден' : (unlocked ? 'Доступен' : 'Заблокирован')}</p>
+          </div>
+          <div class="status">
+            <span class="material-symbols-outlined">${completed ? 'check_circle' : (unlocked ? 'play_circle' : 'lock')}</span>
+          </div>
+        `;
+        if (unlocked) item.addEventListener('click', () => startLevel(lvl.id));
+        list.appendChild(item);
+      });
+      const total = LEVELS.length;
+      const completedCount = LEVELS.filter(l => progress[l.id]?.completed).length;
+      $('progressText').textContent = `${completedCount} / ${total} уроков`;
+      $('progressFill').style.width = (completedCount / total * 100) + '%';
+    }
+
+    // ===== ОБУЧЕНИЕ =====
+    const STAGES = {
+      learn:  { label: 'Изучение',   icon: 'menu_book', cls: 'stage-learn' },
+      review: { label: 'Повторение', icon: 'refresh',   cls: 'stage-review' },
+      test:   { label: 'Тест',       icon: 'quiz',      cls: 'stage-test' }
+    };
+
+    function startLevel(levelId) {
+      currentLevel = LEVELS.find(l => l.id === levelId);
+      if (!currentLevel) return;
+      stage = 'learn'; wordIndex = 0; quizAnswered = false;
+      testCorrect = 0; testTotal = 0;
+      $('learnLevelTitle').textContent = currentLevel.title;
+      showScreen('learn');
+      renderStage();
+    }
+
+    function renderStage() {
+      const st = STAGES[stage];
+      $('stageIndicator').className = 'stage-indicator ' + st.cls;
+      $('stageIcon').textContent = st.icon;
+      $('stageLabel').textContent = st.label;
+      if (stage === 'learn') renderLearnCard();
+      else if (stage === 'review') renderReviewCard();
+      else renderTestCard();
+    }
+
+    function renderLearnCard() {
+      const word = currentLevel.words[wordIndex];
+      $('hanziCard').style.display = '';
+      $('quizSection').style.display = '';
+      $('hanziCard').classList.remove('enter');
+      void $('hanziCard').offsetWidth;
+      $('hanziCard').classList.add('enter');
+      $('bigHanzi').textContent = word.hanzi;
+      $('pinyin').textContent = word.pinyin;
+      $('translation').textContent = word.translation;
+      $('feedback').textContent = '';
+      $('questionText').textContent = '';
+      $('optionsContainer').innerHTML = '';
+      $('nextBtn').style.display = 'inline-flex';
+      $('nextBtn').textContent = wordIndex < currentLevel.words.length - 1 ? 'Следующее слово' : 'Перейти к повторению';
+      $('nextBtn').onclick = () => {
+        wordIndex++;
+        if (wordIndex >= currentLevel.words.length) { stage = 'review'; wordIndex = 0; renderStage(); }
+        else renderLearnCard();
+      };
+      const s = getSettings();
+      if (s.autoplay) speakWord(word.hanzi);
+    }
+
+    function renderReviewCard() {
+      const word = currentLevel.words[wordIndex];
+      $('hanziCard').style.display = '';
+      $('quizSection').style.display = '';
+      $('hanziCard').classList.remove('enter');
+      void $('hanziCard').offsetWidth;
+      $('hanziCard').classList.add('enter');
+      $('bigHanzi').textContent = word.hanzi;
+      $('pinyin').textContent = '???';
+      $('translation').textContent = 'Нажми, чтобы увидеть перевод';
+      $('feedback').textContent = '';
+      $('questionText').textContent = 'Вспомни перевод, затем проверь себя';
+      $('optionsContainer').innerHTML = '';
+      $('nextBtn').style.display = 'inline-flex';
+      $('nextBtn').textContent = 'Показать ответ';
+      $('nextBtn').onclick = () => {
+        $('pinyin').textContent = word.pinyin;
+        $('translation').textContent = word.translation;
+        $('hanziCard').classList.remove('flip');
+        void $('hanziCard').offsetWidth;
+        $('hanziCard').classList.add('flip');
+        speakWord(word.hanzi);
+        $('nextBtn').textContent = wordIndex < currentLevel.words.length - 1 ? 'Следующее слово' : 'Перейти к тесту';
+        $('nextBtn').onclick = () => {
+          wordIndex++;
+          if (wordIndex >= currentLevel.words.length) { stage = 'test'; wordIndex = 0; testCorrect = 0; testTotal = 0; renderStage(); }
+          else renderReviewCard();
+        };
+      };
+    }
+
+    function renderTestCard() {
+      const word = currentLevel.words[wordIndex];
+      $('hanziCard').style.display = '';
+      $('quizSection').style.display = '';
+      $('hanziCard').classList.remove('enter');
+      void $('hanziCard').offsetWidth;
+      $('hanziCard').classList.add('enter');
+      $('bigHanzi').textContent = word.hanzi;
+      $('pinyin').textContent = word.pinyin;
+      $('translation').textContent = '???';
+      quizAnswered = false;
+      $('feedback').textContent = '';
+      $('feedback').className = 'feedback';
+      $('nextBtn').style.display = 'none';
+      $('questionText').textContent = `Вопрос ${wordIndex + 1} / ${currentLevel.words.length}: как переводится это слово?`;
+
+      const allTranslations = LEVELS.flatMap(l => l.words.map(w => w.translation));
+      const correct = word.translation;
+      const distractors = allTranslations.filter(t => t !== correct).sort(() => Math.random() - 0.5).slice(0, 2);
+      const options = [correct, ...distractors].sort(() => Math.random() - 0.5);
+
+      const container = $('optionsContainer'); container.innerHTML = '';
+      options.forEach(opt => {
+        const el = document.createElement('div');
+        el.className = 'option';
+        el.innerHTML = `<div class="radio"></div><span>${opt}</span>`;
+        el.addEventListener('click', () => selectTestOption(el, opt, correct));
+        container.appendChild(el);
+      });
+    }
+
+    function selectTestOption(el, selected, correct) {
+      if (quizAnswered) return;
+      quizAnswered = true; testTotal++;
+      const options = $('optionsContainer').querySelectorAll('.option');
+      options.forEach(o => o.classList.add('disabled'));
+      if (selected === correct) {
+        el.classList.add('correct');
+        $('feedback').textContent = '✓ Верно!';
+        $('feedback').className = 'feedback ok';
+        testCorrect++;
+      } else {
+        el.classList.add('wrong');
+        options.forEach(o => { if (o.textContent.trim() === correct) o.classList.add('correct'); });
+        $('feedback').textContent = '✗ Неверно. Правильный ответ: ' + correct;
+        $('feedback').className = 'feedback err';
+      }
+      $('nextBtn').style.display = 'inline-flex';
+      $('nextBtn').textContent = wordIndex < currentLevel.words.length - 1 ? 'Далее' : 'Завершить урок';
+      $('nextBtn').onclick = () => {
+        wordIndex++;
+        if (wordIndex >= currentLevel.words.length) finishLevel();
+        else renderTestCard();
+      };
+    }
+
+    function finishLevel() {
+      const data = getUserData(currentUser); if (!data) return;
+      if (!data.progress) data.progress = {};
+      const score = testTotal > 0 ? Math.round(testCorrect / testTotal * 100) : 0;
+      data.progress[currentLevel.id] = { completed: true, score, completedAt: Date.now() };
+      saveUserData(currentUser, data);
+      updateStreakOnComplete();
+      const msg = score >= 80 ? `Урок пройден! 🎉 Тест: ${score}%` : `Урок пройден. Тест: ${score}% — повторите слабые места`;
+      showSnackbar(msg);
+      showScreen('dashboard');
+      renderLevels(); renderStreak(); renderRewards();
+    }
+
+    // ===== ОЗВУЧКА =====
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW'; utter.rate = 0.85;
+      const btn = $('audioBtn');
+      btn.classList.add('playing');
+      utter.onend = () => btn.classList.remove('playing');
+      utter.onerror = () => btn.classList.remove('playing');
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ===== ОБРАБОТЧИКИ =====
+    function bindEvents() {
+      $('tabLogin').addEventListener('click', () => {
+        authMode = 'login'; $('tabLogin').classList.add('active'); $('tabRegister').classList.remove('active');
+        $('authSubmit').textContent = 'Войти'; $('authError').textContent = '';
+      });
+      $('tabRegister').addEventListener('click', () => {
+        authMode = 'register'; $('tabRegister').classList.add('active'); $('tabLogin').classList.remove('active');
+        $('authSubmit').textContent = 'Зарегистрироваться'; $('authError').textContent = '';
+      });
+      $('authSubmit').addEventListener('click', handleAuth);
+      $('authPassword').addEventListener('keydown', e => { if (e.key === 'Enter') handleAuth(); });
+      $('authLogin').addEventListener('keydown', e => { if (e.key === 'Enter') $('authPassword').focus(); });
+
+      $('guestBtn').addEventListener('click', () => {
+        const users = getUsers();
+        if (!users[GUEST_LOGIN]) createUser(GUEST_LOGIN, null, true);
+        setCurrentUser(GUEST_LOGIN);
+        currentUser = GUEST_LOGIN;
+        enterApp();
+        showSnackbar('Вход как гость. Прогресс сохраняется локально');
+      });
+
+      $('themeToggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+        showSnackbar(current === 'dark' ? 'Светлая тема' : 'Тёмная тема');
+      });
+      $('settingsBtn').addEventListener('click', () => {
+        const s = getSettings();
+        $('reminderSwitch').checked = s.reminder !== false;
+        $('autoplaySwitch').checked = !!s.autoplay;
+        $('darkSwitch').checked = document.documentElement.getAttribute('data-theme') === 'dark';
+        showScreen('settings');
+      });
+      $('userChip').addEventListener('click', () => {
+        if (confirm('Выйти из аккаунта?')) {
+          setCurrentUser(null); currentUser = null;
+          $('authLogin').value = ''; $('authPassword').value = '';
+          showScreen('auth');
+        }
+      });
+
+      $('settingsBack').addEventListener('click', () => { showScreen('dashboard'); renderStreak(); });
+      $('darkSwitch').addEventListener('change', e => applyTheme(e.target.checked ? 'dark' : 'light'));
+      $('reminderSwitch').addEventListener('change', e => { const s = getSettings(); s.reminder = e.target.checked; saveSettings(s); });
+      $('autoplaySwitch').addEventListener('change', e => { const s = getSettings(); s.autoplay = e.target.checked; saveSettings(s); });
+      $('resetProgressBtn').addEventListener('click', () => {
+        if (!confirm('Сбросить весь прогресс по уровням? Стрик и награды сохранятся.')) return;
+        const data = getUserData(currentUser); data.progress = {}; saveUserData(currentUser, data);
+        showSnackbar('Прогресс сброшен'); showScreen('dashboard'); renderLevels(); renderStreak();
+      });
+      $('logoutBtn').addEventListener('click', () => {
+        if (!confirm('Выйти из аккаунта?')) return;
+        setCurrentUser(null); currentUser = null;
+        $('authLogin').value = ''; $('authPassword').value = '';
+        showScreen('auth');
+      });
+
+      $('modalClose').addEventListener('click', () => $('rewardModal').classList.remove('show'));
+      $('rewardModal').addEventListener('click', e => {
+        if (e.target === $('rewardModal')) $('rewardModal').classList.remove('show');
+      });
+
+      $('learnBack').addEventListener('click', () => {
+        if (confirm('Выйти из урока? Прогресс не сохранится.')) {
+          showScreen('dashboard'); renderLevels(); renderStreak();
+        }
+      });
+      $('audioBtn').addEventListener('click', () => {
+        if (currentLevel) speakWord(currentLevel.words[wordIndex]?.hanzi || '');
+      });
+    }
+
+    // ===== СТАРТ =====
+    (function init() {
+      initTheme();
+      bindEvents();
+      const saved = getCurrentUser();
+      if (saved && getUserData(saved)) {
+        currentUser = saved;
+        enterApp();
+      } else {
+        const users = getUsers();
+        if (users[GUEST_LOGIN]) {
+          setCurrentUser(GUEST_LOGIN);
+          currentUser = GUEST_LOGIN;
+          enterApp();
+        } else {
+          showScreen('auth');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
